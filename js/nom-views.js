@@ -208,7 +208,7 @@
       <div><dt>Qualification</dt><dd>${h.esc(d.qual || '—')}</dd></div>
       <div><dt>Experience (yrs)</dt><dd>Industry ${d.indExp ?? '—'} · Teaching ${d.teachExp ?? '—'} · Total ${d.totExp ?? '—'}</dd></div>
       <div><dt>State / location</dt><dd>${h.esc([d.state, d.location].filter(Boolean).join(' · ') || '—')}</dd></div>
-      <div><dt>Eligibility</dt><dd>${eligPill(p)}<div class="dim">${p.elig.source === 'sheet' ? 'From the Eligibility column of the TOT workbook' : p.elig.source === 'decision' ? 'From the Decisions file' : 'Not recorded yet — set Eligibility in the Decisions file'}</div>${p.elig.remark ? `<div>Document remark: ${h.esc(p.elig.remark)}</div>` : ''}</dd></div>
+      <div><dt>Eligibility</dt><dd>${eligPill(p)}<div class="dim">${p.elig.source === 'remark' ? 'From the document remark "Ok" in the TOT workbook' : p.elig.source === 'sheet' ? 'From the Eligibility column of the TOT workbook' : p.elig.source === 'decision' ? 'From the Decisions file' : 'Not recorded yet — set Eligibility in the Decisions file'}</div>${p.elig.remark ? `<div>Document remark: ${h.esc(p.elig.remark)}</div>` : ''}</dd></div>
       <div><dt>Final trainer status</dt><dd>${finalPill(p)}</dd></div>
       <div><dt>TOT</dt><dd>${totPill(p)}${p.dec && p.dec.totDate ? ' ' + RC.fmt.date(p.dec.totDate) : ''}${(p.status === 'Required' || p.status === 'Backup') ? `<div class="dim">Needed: ${h.esc(RC.Nom.courseOf(p.course).tot)}</div>` : ''}</dd></div>
       <div class="wide"><dt>Address</dt><dd>${h.esc(d.address || '—')}</dd></div>

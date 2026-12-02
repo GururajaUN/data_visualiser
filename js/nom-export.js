@@ -30,7 +30,7 @@
       const dec = (d.decision ? DW[d.decision] : d.decisionRaw) || (canLock ? DV[p.status] : '');
       const locked = canLock || d.locked ? 'Yes' : '', lockedOn = canLock ? today : d.lockedOn || '';
       return [p.key, p.name, p.mobile || p.mobileRaw || '', p.srcLabel, p.srcTC || '', coursesOf(p), p.tr || '', p.nomStatus, short(p.course), p.nomStatus === 'Not considered' ? p.reason || p.why : p.why, flagsOf(p, ['high', 'med']),
-        tc, crs, dec, d.tot || d.totRaw || '', d.totDate || '', d.notes || (canLock && p.status === 'Rejected' ? p.reason || '' : ''), d.elig || '', locked, lockedOn, p.final || '', p.elig ? p.elig.remark || '' : ''];
+        tc, crs, dec, d.tot || d.totRaw || '', d.totDate || '', d.notes || (canLock && p.status === 'Rejected' ? p.reason || '' : ''), d.elig || (p.elig && p.elig.source === 'remark' ? 'Eligible' : ''), locked, lockedOn, p.final || '', p.elig ? p.elig.remark || '' : ''];
     });
     // keep decisions whose person is no longer in the nominations file
     const prev = N.decMap || null;
@@ -50,7 +50,7 @@
       ['TOTStatus', 'Normally leave blank — TOT status comes from the TOT workbook. Only to record a result the workbook does not have: Pass / Fail / Absent.'],
       ['TOTDate', 'Date of the TOT result'],
       ['Notes', 'Free text; shown as the reason when Decision = Not considered (e.g. Resigned)'],
-      ['Eligibility', 'Eligible / Not eligible — blank = Not reviewed. This is the place to record eligibility; it overrides an Eligibility column in the TOT workbook. DocumentRemarks and FinalTrainerStatus are for reference only.'],
+      ['Eligibility', 'Eligible / Not eligible — blank = Not reviewed. This is the place to record eligibility; it overrides an Eligibility column in the TOT workbook. On export, people whose document remark is exactly "Ok" are filled in as Eligible — change it if that is wrong. DocumentRemarks and FinalTrainerStatus are for reference only.'],
       ['Locked / LockedOn', 'Yes = this person\'s Decision, AssignCourse and AssignTC are fixed; new files never change them. Written by "Lock allocation" on the Exports page.'],
       ['InspectionStatus', D.inspectionValues.join(' / ') + ' (Centres sheet; blank = ' + D.defaults.inspection + ')'],
       ['BatchesOnboarded', 'Centres sheet: number of this centre\'s batches whose students are onboarded (0 to BatchesPlanned). Feeds the Students onboarded gate.'],

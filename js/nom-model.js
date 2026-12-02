@@ -421,7 +421,9 @@
       const ex = rows.find((t) => t.elig);
       // CR25: no guessing from remarks — remarks are shown for reference only
       p.elig = p.dec && p.dec.elig ? { value: p.dec.elig, source: 'decision', remark: rem }
-        : ex ? { value: ex.elig, source: 'sheet', remark: ex.remarks || rem } : { value: 'Not reviewed', source: null, remark: rem };
+        : ex ? { value: ex.elig, source: 'sheet', remark: ex.remarks || rem }
+        : /^\s*ok\s*\.?\s*$/i.test(rem) ? { value: 'Eligible', source: 'remark', remark: rem }   // only an exact "Ok" remark; anything else waits for a decision
+        : { value: 'Not reviewed', source: null, remark: rem };
     }
     // CR25 — display model: nomination status, TOT status (6 values), final trainer status
     const NS = { Required: 'Considered', Backup: 'Backup' };
